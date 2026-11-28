@@ -9,13 +9,13 @@
 \usepackage{graphicx,booktabs,tabularx,caption}
 \usepackage[authoryear,round]{natbib}
 \usepackage{xcolor}
-\definecolor{darkblue}{rgb}{0,0,0.545}
+\definecolor{darkgreen}{rgb}{0,0.392,0}
 
 % Optional references to the main paper: load xr-hyper BEFORE hyperref.
 % Uncomment both lines below after compiling the main paper.
 % \usepackage{xr-hyper}
 % \externaldocument[main-]{working-paper-template}
-\usepackage[colorlinks=true,allcolors=darkblue]{hyperref}
+\usepackage[colorlinks=true,allcolors=darkgreen]{hyperref}
 
 \linespread{1.08}
 \setlength{\parindent}{0pt}
@@ -62,11 +62,11 @@ Table~\ref{tab:variables} provides a template for documenting variables.
   \caption{Variable Definitions}
   \label{tab:variables}
   \begin{tabularx}{\linewidth}{@{}lXX@{}}
-    \toprule
+    \hline\hline
     Variable & Definition & Source \\
-    \midrule
+    \hline\hline
     Variable Name & Definition and units & Data Source \\
-    \bottomrule
+    \hline\hline
   \end{tabularx}
 \end{table}
 
