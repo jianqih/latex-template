@@ -20,10 +20,10 @@
 \captionsetup[sub]{labelformat=simple}
 
 % Define the path for the figures
-\graphicspath{{../../Figures/}}
+\graphicspath{{../../Figures/}{Figures/}}
 
 % Define a command and the path for the tables
-\newcommand*\includetables[1]{\input{../../Tables/#1.tex}}
+\newcommand*\includetables[1]{\input{Tables/#1.tex}}
 
 % Do not add sections of the main text to the appendix's table of content
 \addtocontents{toc}{\protect\setcounter{tocdepth}{-1}}
@@ -77,6 +77,17 @@
 \label{s:literature review}
 
 This paper relates to the literature on ... \citep{acemoglu2024}.
+
+This template also illustrates how to include figures and tables. Figure \ref{fig:unrate} plots the US unemployment rate from FRED. Table \ref{tab:example regression} reports a simple OLS regression of the monthly change in the unemployment rate on the monthly change in the federal funds rate.
+
+\begin{figure}[h!]
+    \centering
+    \caption{US unemployment rate}
+    \includegraphics[width=0.9\textwidth]{unrate.pdf}
+    \label{fig:unrate}
+\end{figure}
+
+\includetables{example_regression}
 
 \clearpage
 
