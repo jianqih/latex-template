@@ -1,10 +1,53 @@
-# LaTeX auxiliary files
+# LaTeX auxiliary files (keep PDF previews under version control)
 *.aux
 *.bbl
 *.blg
+*.bcf
+*.run.xml
 *.log
 *.out
 *.toc
+*.lof
+*.lot
+*.lol
+*.loa
 *.fls
 *.fdb_latexmk
+*.synctex
 *.synctex.gz
+*.synctex(busy)
+*.synctex.gz(busy)
+*.dvi
+*.xdv
+
+# Beamer navigation files
+*.nav
+*.snm
+*.vrb
+
+# Index and glossary files
+*.idx
+*.ind
+*.ilg
+*.glo
+*.gls
+*.glg
+*.acn
+*.acr
+*.alg
+*.ist
+
+# Editor temporary files
+*~
+*.swp
+*.swo
+*.bak
+
+# Operating system files
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Local agent state
+.omx/
