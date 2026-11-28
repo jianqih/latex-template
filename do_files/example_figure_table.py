@@ -80,9 +80,9 @@ table = rf"""\begin{{table}}[h!]
     \begin{{tabular}}{{lc}}
     \hline
     \hline
-     & ($\Delta$ Unemployment rate) \\
+     & $\Delta$ UR \\
     \hline
-    $\Delta$ Federal funds rate & {fmt(beta[1], se[1], pval[1])} \\
+    $\Delta$ FFR & {fmt(beta[1], se[1], pval[1])} \\
     Constant                    & {fmt(beta[0], se[0], pval[0])} \\
     \hline
     Observations & {n} \\
@@ -92,7 +92,8 @@ table = rf"""\begin{{table}}[h!]
     \end{{tabular}}
     \begin{{flushleft}}
     \footnotesize{{\emph{{Notes}}: Monthly data, {df.index[0]:%Y}--{df.index[-1]:%Y}, from FRED.
-    Standard errors in parentheses. *** $p<0.01$, ** $p<0.05$, * $p<0.1$.}}
+    $\Delta$ UR and $\Delta$ FFR denote monthly changes in the unemployment rate and the effective
+    federal funds rate, respectively. Standard errors in parentheses. *** $p<0.01$, ** $p<0.05$, * $p<0.1$.}}
     \end{{flushleft}}
 \end{{table}}
 """

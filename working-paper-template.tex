@@ -83,7 +83,16 @@
 
 This paper relates to the literature on ... \citep{acemoglu2024}.
 
-This template also illustrates how to include figures and tables. Figure \ref{fig:unrate} plots the US unemployment rate from FRED. Table \ref{tab:example regression} reports a simple OLS regression of the monthly change in the unemployment rate on the monthly change in the federal funds rate.
+\subsection*{Empirical specification}
+\label{s:empirical specification}
+
+To estimate the effect of monetary policy on labor-market outcomes, we regress the monthly change in the unemployment rate on the monthly change in the effective federal funds rate:
+\begin{equation}
+    \Delta UR_t = \alpha + \beta \, \Delta FFR_t + \varepsilon_t, \label{eq:specification}
+\end{equation}
+where $\Delta UR_t$ is the change in the US unemployment rate (FRED series UNRATE) between months $t-1$ and $t$, $\Delta FFR_t$ is the change in the effective federal funds rate (FRED series FEDFUNDS), and $\varepsilon_t$ is an error term. The sample covers monthly observations from 2000 onward.
+
+This template also illustrates how to include figures and tables. Figure \ref{fig:unrate} plots the US unemployment rate from FRED. Table \ref{tab:example regression} reports OLS estimates of equation \eqref{eq:specification}.
 
 \begin{figure}[h!]
     \centering
