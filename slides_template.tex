@@ -35,21 +35,21 @@
 
 % ---------- colours ----------
 \usepackage[dvipsnames]{xcolor}
-\definecolor{NavyBlue}{RGB}{0,51,102}
+
 \definecolor{LightBlue}{RGB}{236,243,250}
 \definecolor{darkgreen}{RGB}{0, 100, 0}
 \definecolor{darkred}{RGB}{139, 0, 0}
 
 \setbeamerfont{frametitle}{series=\bfseries}
-\setbeamercolor{frametitle}{fg=NavyBlue}
-\setbeamercolor{framesubtitle}{fg=NavyBlue}
-\setbeamercolor{section title}{fg=NavyBlue}
-\setbeamercolor{subsection title}{fg=NavyBlue}
-\setbeamercolor{section in toc}{fg=NavyBlue}
-\setbeamercolor{subsection in toc}{fg=NavyBlue}
-\setbeamercolor{section in head/foot}{fg=NavyBlue}
-\setbeamercolor{subsection in head/foot}{fg=NavyBlue}
-\setbeamercolor{structure}{fg=NavyBlue}
+\setbeamercolor{frametitle}{fg=MidnightBlue}
+\setbeamercolor{framesubtitle}{fg=MidnightBlue}
+\setbeamercolor{section title}{fg=MidnightBlue}
+\setbeamercolor{subsection title}{fg=MidnightBlue}
+\setbeamercolor{section in toc}{fg=MidnightBlue}
+\setbeamercolor{subsection in toc}{fg=MidnightBlue}
+\setbeamercolor{section in head/foot}{fg=MidnightBlue}
+\setbeamercolor{subsection in head/foot}{fg=MidnightBlue}
+\setbeamercolor{structure}{fg=MidnightBlue}
 
 % ---------- navigation / footline ----------
 \setbeamertemplate{navigation symbols}{}
@@ -70,11 +70,11 @@
 
 \newcommand{\SolidImplies}{%
   \mathrel{\tikz[baseline=-0.6ex]\draw[
-    draw=NavyBlue,
+    draw=MidnightBlue,
     line width=2pt,          % adjust thickness 
     line cap=butt,
     line join=miter,
-    -{Triangle[fill=NavyBlue, length=2mm, width=2mm]}
+    -{Triangle[fill=MidnightBlue, length=2mm, width=2mm]}
   ] (0,0)--(0.6,0);} % Lenght
 }
 
@@ -99,12 +99,12 @@
 \newcommand{\gapbox}[1]{%
   \begin{tcolorbox}[width=\textwidth, boxrule=0.8pt, arc=1mm,
                     left=3mm,right=3mm,top=2mm,bottom=2mm,
-                    colframe=NavyBlue, colback=LightBlue]
+                    colframe=MidnightBlue, colback=LightBlue]
   \small #1
   \end{tcolorbox}}
 
-\setbeamercolor{button border}{fg=NavyBlue}
-\setbeamercolor{button}{fg=NavyBlue,bg=LightBlue}
+\setbeamercolor{button border}{fg=MidnightBlue}
+\setbeamercolor{button}{fg=MidnightBlue,bg=LightBlue}
 
 % ============================================================
 \begin{document}
@@ -117,7 +117,7 @@
 \begin{frame}[plain, noframenumbering]
   \centering
   \vspace{1.5em}
-  {\Large\textbf{\color{NavyBlue}Title of the Paper}}
+  {\Large\textbf{\color{MidnightBlue}Title of the Paper}}
 
   \vspace{2.6em}
   {Author\par}
@@ -150,7 +150,7 @@
 
 \begin{tcolorbox}[width=\textwidth, boxrule=1pt, arc=2mm,
                   left=4mm,right=4mm,top=3.5mm,bottom=3.5mm,
-                  colframe=NavyBlue, colback=LightBlue]
+                  colframe=MidnightBlue, colback=LightBlue]
 \small\centering
 \textit{Your Research Question}
 \end{tcolorbox}
@@ -167,9 +167,9 @@
 
 \begin{enumerate}
   \setlength\itemsep{0.5em}
-    \item \textbf{\small\color{NavyBlue} Strand 1 }
+    \item \textbf{\small\color{MidnightBlue} Strand 1 }
   \\[0.4em]
-%   \item \textbf{\color{NavyBlue} Strand 2}\\
+%   \item \textbf{\color{MidnightBlue} Strand 2}\\
 %         {\small \citet{}}
 %     \\[0.4em]
 %   $\hookrightarrow$  \textit{\small What you add to Strand 2}
@@ -177,7 +177,7 @@
 
 % \begin{tcolorbox}[width=\textwidth, boxrule=1pt, arc=2mm,
 %                   left=4mm,right=4mm,top=3mm,bottom=3mm,
-%                   colframe=NavyBlue, colback=LightBlue]
+%                   colframe=MidnightBlue, colback=LightBlue]
 % \small\centering
 % Your position and contribution to the literature
 
