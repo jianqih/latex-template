@@ -57,14 +57,17 @@ pdflatex cv-template
 - One-column letter-size layout, Palatino fonts (`newpxtext`/`newpxmath`), FontAwesome icons.
 - Custom helpers: `\datedentry{title}{date}` (bold title + right-aligned italic date), `\datedline{...}{...}`, `\entrygap` for extra spacing between paper entries, and the `cvbody` environment for indented sections.
 - Section titles use `titlesec` with a rule underneath.
-- Sections included: Education, Research Fields, Working Papers, Work in Progress, Conference Presentations, Research Experience, Teaching Experience, Additional Experience, Awards and Fellowships, Technical Skills, References.
+- Sections included: Education, Research Fields, Working Papers, Work in Progress, Conference Presentations, Research Experience, Teaching Experience, Awards and Fellowships, Technical Skills, References.
 
 ### Where to fill in your own info
 
 Search for these placeholders and replace them:
 
 - Header: `Your Name`, `email@example.com`, `yourwebsite.example.com`
-- `University Name`, `Advisor Name`, `Referee One/Two`, and all `Paper Title` entries
+- `University Name`, `Referee One/Two`, `Academic Title`, and all `Paper Title` entries
+- `YYYY` dates, research fields, award/fellowship names, and skills
+
+Each section uses minimal placeholder examples; remove sections you do not need.
 
 ## Slides Template
 
