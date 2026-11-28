@@ -1,0 +1,110 @@
+% Standalone online appendix
+% Compile: latexmk -pdf online-appendix-template.tex
+\documentclass[12pt]{article}
+\usepackage[margin=2.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,tabularx,caption}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xcolor}
+\definecolor{darkblue}{rgb}{0,0,0.545}
+
+% Optional references to the main paper: load xr-hyper BEFORE hyperref.
+% Uncomment both lines below after compiling the main paper.
+% \usepackage{xr-hyper}
+% \externaldocument[main-]{working-paper-template}
+\usepackage[colorlinks=true,allcolors=darkblue]{hyperref}
+
+\linespread{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setcounter{tocdepth}{1}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\placeholder}[1]{\textit{[#1]}}
+
+% Number exhibits consecutively throughout the appendix: A1, A2, ...
+% Section headings use A, B, ... independently of exhibit numbering.
+\renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\thefigure}{A\arabic{figure}}
+\renewcommand{\theequation}{A\arabic{equation}}
+\newtheorem{lemma}{Lemma}
+\renewcommand{\thelemma}{A\arabic{lemma}}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+  {\Large\bfseries Online Appendix}\\[10pt]
+  {\Large Paper Title}\\[12pt]
+  Your Name\\
+  University Name\\[6pt]
+  Month YYYY
+  \vspace{1cm}
+  \tableofcontents
+\end{titlepage}
+
+\pagenumbering{arabic}
+\renewcommand{\thepage}{A\arabic{page}}
+\appendix
+
+\section{Data and Variable Definitions}
+\label{app:data}
+\placeholder{Describe sample construction and variable definitions supporting the main text.}
+Table~\ref{tab:variables} provides a template for documenting variables.
+% Once external references are enabled, for example:
+% See Section~\ref{main-s:introduction} of the main paper.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Variable Definitions}
+  \label{tab:variables}
+  \begin{tabularx}{\linewidth}{@{}lXX@{}}
+    \toprule
+    Variable & Definition & Source \\
+    \midrule
+    Variable Name & Definition and units & Data Source \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Derivations and Proofs}
+\label{app:proofs}
+\placeholder{Introduce the derivation and define the notation in equation~\eqref{eq:derivation}.}
+\begin{equation}
+  \text{Left-hand side} = \text{Right-hand side}.
+  \label{eq:derivation}
+\end{equation}
+
+\begin{lemma}\label{lem:example}
+  \placeholder{State the result and its assumptions.}
+\end{lemma}
+\begin{proof}
+  \placeholder{Provide the proof.}
+\end{proof}
+
+\clearpage
+\section{Additional Results}
+\label{app:results}
+\placeholder{Explain the additional analysis and its connection to the main findings.}
+Figure~\ref{fig:additional} illustrates the figure layout.
+
+\begin{figure}[htbp]
+  \centering
+  % Replace the framed placeholder with your figure, for example:
+  % \includegraphics[width=0.85\linewidth]{figures/additional-result.pdf}
+  \fbox{\parbox[c][4cm][c]{0.8\linewidth}{\centering Figure Placeholder}}
+  \caption{Additional Result}
+  \label{fig:additional}
+  \begin{minipage}{0.85\linewidth}
+    \small\textit{Notes:} \placeholder{Describe variables, units, sample, and source.}
+  \end{minipage}
+\end{figure}
+
+% Optional appendix-specific references (add real citations in the text):
+% \bibliographystyle{apalike}
+% \bibliography{your-references}
+
+\end{document}

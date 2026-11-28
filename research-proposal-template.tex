@@ -1,0 +1,72 @@
+% Academic research proposal -- minimal PhD student template
+% Compile: latexmk -pdf research-proposal-template.tex
+% Replace the bracketed prompts with your text; omit sections you do not need.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx}
+\usepackage{titlesec}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=darkblue]{hyperref}
+\definecolor{darkblue}{rgb}{0,0,0.545}
+
+\linespread{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\newcommand{\placeholder}[1]{\textit{[#1]}}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Research Title}\\[5pt]
+  Research Proposal\\[5pt]
+  Your Name \quad University Name\\
+  \href{mailto:email@example.com}{email@example.com}\\[3pt]
+  Month YYYY
+\end{center}
+
+\section{Research Question and Motivation}
+\placeholder{State the question and the economic fact or puzzle that motivates it.}
+
+\section{Related Literature and Contribution}
+\placeholder{Identify the closest papers and explain what this project adds.}
+% Use \citet{reference-key} or \citep{reference-key} for author-year citations.
+
+\section{Research Design}
+\placeholder{Describe the mechanism, approach, and assumptions needed to answer the question.}
+% Empirical: specify the estimand, identifying variation, threats, and inference.
+% Theory: describe agents, timing, equilibrium, and the proposed mechanism.
+% Structural: add parameter identification, estimation targets, and counterfactuals.
+
+\section{Data and Feasibility}
+\placeholder{Describe data or other inputs, access status, and the main implementation challenge.}
+% For pure theory, this section can instead describe the analytical solution plan.
+
+\section{Expected Contribution}
+\placeholder{Explain what the proposed analysis will establish and why it matters.}
+% Keep hypotheses distinct from findings. Include preliminary results only if available.
+
+\section{Work Plan}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+  \toprule
+  Period & Milestone \\
+  \midrule
+  Month -- Month, YYYY & Research task and planned output \\
+  \bottomrule
+\end{tabularx}
+
+% Self-contained reference placeholder; replace with a real source.
+% For BibTeX, replace this environment with:
+% \bibliographystyle{apalike}
+% \bibliography{your-references}
+\begin{thebibliography}{9}
+  \bibitem[Author(YYYY)]{reference-key}
+  Author Name. YYYY. ``Paper Title.'' \textit{Journal or Working Paper Series}.
+\end{thebibliography}
+
+\end{document}

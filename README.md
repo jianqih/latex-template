@@ -1,6 +1,6 @@
 # LaTeX Templates
 
-A collection of LaTeX templates for economics research, including a working paper (article) template, an academic CV template, and a Beamer slides template.
+LaTeX templates for economics research and PhD student applications. Compiled PDF previews accompany the templates.
 
 ## Contents
 
@@ -9,7 +9,10 @@ A collection of LaTeX templates for economics research, including a working pape
 | `working-paper-template.tex` | Working paper / article template with full preamble, custom commands, and a model paper skeleton |
 | `cv-template.tex` | Academic CV template (one-column, Palatino, FontAwesome icons) |
 | `slides_template.tex` | Beamer (16:9) presentation template |
-| `refs.bib` | Bibliography database used by both templates |
+| `research-proposal-template.tex` | Research plan with short writing prompts |
+| `cover-letter-template.tex` | PhD student application letter |
+| `online-appendix-template.tex` | Standalone appendix with separate numbering |
+| `refs.bib` | Bibliography database; check each template's bibliography path |
 
 ## Working Paper Template
 
@@ -79,6 +82,48 @@ latexmk -pdf slides_template
 
 - 16:9 aspect ratio, Palatino-based theme, `tcolorbox` and TikZ support.
 - Uses `appendixnumberbeamer` so appendix slides don't count toward the slide numbering.
+
+## Research Proposal
+
+```bash
+latexmk -pdf research-proposal-template.tex
+```
+
+- Research question, literature, research design, data/feasibility, expected contribution, and work plan.
+- Replace the bracketed prompts with your text. Comments suggest how to adapt the design to empirical, theory, or structural projects.
+- A clearly marked reference placeholder keeps the template self-contained. Replace it with a real source, or switch to BibTeX using the commented commands.
+
+## Cover Letter
+
+```bash
+latexmk -pdf cover-letter-template.tex
+```
+
+- One-page application letter for summer schools, research visits, or research internships; not a journal submission letter.
+- Replace the sender, recipient, date, opportunity, and bracketed prompts. Tailor the research fit and list only materials actually included.
+
+## Online Appendix
+
+```bash
+latexmk -pdf online-appendix-template.tex
+```
+
+- Standalone title page and contents; sections A, B, ...; tables, figures, equations, and lemmas A1, A2, ...; pages A1, A2, ...
+- One example each of a table, equation, lemma/proof, and figure. No external figure or bibliography files are required for the preview.
+- The existing working-paper template also has an internal appendix. When adopting the standalone version, move the relevant material rather than keeping duplicate appendices.
+
+### Optional cross-references to the main paper
+
+Compile the main paper first to generate its `.aux` file. In the appendix preamble, uncomment:
+
+```latex
+\usepackage{xr-hyper}
+\externaldocument[main-]{working-paper-template}
+```
+
+Keep these lines before `hyperref`. Adjust the filename/path for your paper, then use its label with the prefix, e.g. `\ref{main-s:introduction}`. Recompile the appendix after changes to the main paper. Keep the main PDF alongside the appendix PDF for external links to work.
+
+To reference the appendix from the main paper, likewise load `xr-hyper` before `hyperref` and add `\externaldocument[app-]{online-appendix-template}`. For example, `Table~\ref{app-tab:variables}` refers to appendix Table A1. With two-way references, compile main, appendix, then main again; repeat if numbering changes. On Overleaf, the external `.aux` must also be available (upload it or configure a multi-document build).
 
 ## Cleanup
 

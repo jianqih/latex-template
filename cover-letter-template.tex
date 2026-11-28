@@ -1,0 +1,58 @@
+% Academic application letter -- PhD student template
+% For summer schools, research visits, and research internships.
+% Compile: latexmk -pdf cover-letter-template.tex
+% Replace placeholders and tailor the letter to one specific opportunity.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{darkblue}{rgb}{0,0,0.545}
+\usepackage[colorlinks=true,allcolors=darkblue]{hyperref}
+
+\pagestyle{empty}
+\linespread{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt}
+\newcommand{\placeholder}[1]{\textit{[#1]}}
+
+\begin{document}
+
+{\Large\bfseries Your Name}\\[3pt]
+Department, University Name\\
+\href{mailto:email@example.com}{email@example.com}\quad
+\href{https://yourwebsite.example.com}{yourwebsite.example.com}
+
+\medskip
+Month DD, YYYY
+
+Recipient Name or Selection Committee\\
+Program or Institution Name\\
+City, Country
+
+\textbf{Re: Application for Program or Position Name}
+
+Dear Selection Committee,
+% For a named recipient, use: Dear Professor Surname,
+
+I am applying for \placeholder{program or position name}. I am a PhD student
+in \placeholder{field} at \placeholder{university}, and my research focuses
+on \placeholder{research area}.
+
+My current project examines \placeholder{research question} using
+\placeholder{approach}. \placeholder{Explain your role and one relevant
+research experience or skill.}
+
+\placeholder{Explain how a specific feature of this opportunity fits your
+research and what you would contribute or work on.}
+
+\placeholder{State the requested dates or availability, if relevant, and
+list the application materials included.} Thank you for considering my
+application.
+
+\medskip
+Sincerely,\\[12pt]
+Your Name
+
+\end{document}
