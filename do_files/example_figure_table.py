@@ -76,6 +76,7 @@ table = rf"""\begin{{table}}[h!]
     \centering
     \caption{{Unemployment and monetary policy: monthly changes}}
     \label{{tab:example regression}}
+    \renewcommand{{\arraystretch}}{{1.1}}
     \begin{{tabular}}{{lc}}
     \hline
     \hline
@@ -88,9 +89,11 @@ table = rf"""\begin{{table}}[h!]
     $R^2$        & {r2:.3f} \\
     \hline
     \hline
-    \multicolumn{{2}}{{l}}{{\footnotesize{{\emph{{Notes}}: Monthly data, {df.index[0]:%Y}--{df.index[-1]:%Y}, from FRED.}}}} \\
-    \multicolumn{{2}}{{l}}{{\footnotesize{{Standard errors in parentheses. *** $p<0.01$, ** $p<0.05$, * $p<0.1$.}}}} \\
     \end{{tabular}}
+    \begin{{flushleft}}
+    \footnotesize{{\emph{{Notes}}: Monthly data, {df.index[0]:%Y}--{df.index[-1]:%Y}, from FRED.
+    Standard errors in parentheses. *** $p<0.01$, ** $p<0.05$, * $p<0.1$.}}
+    \end{{flushleft}}
 \end{{table}}
 """
 
