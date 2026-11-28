@@ -1,0 +1,199 @@
+%------------------------------------------------------------------
+% Academic CV Template
+% Compile with pdflatex (TeX Live 2020+)
+% Fill in the placeholders below: name, email, homepage, entries.
+%------------------------------------------------------------------
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.75in,top=0.7in,bottom=0.7in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newpxtext}
+\usepackage{newpxmath}
+\linespread{1.03}
+\usepackage{fontawesome}      % FontAwesome 4 icons
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\definecolor{darkblue}{rgb}{0,0,0.545}
+\hypersetup{
+  colorlinks=true,
+  hypertexnames=false,
+  urlcolor=darkblue,
+  linkcolor=darkblue,
+  citecolor=darkblue
+}
+
+%-------------------- section style -----------------------------
+\titleformat{\section}
+  {\Large\bfseries}
+  {}
+  {0em}
+  {}
+  [\titlerule]
+\titlespacing*{\section}{0pt}{18pt}{9pt}
+
+% larger gap between entries inside a section
+\setlength{\medskipamount}{10pt}
+% extra gap between paper entries (Working Papers)
+\newcommand{\entrygap}{\vspace{7pt}}
+
+%-------------------- helpers -----------------------------------
+\newenvironment{cvbody}{\par\leftskip=1.2em\relax}{\par}
+
+% entry with bold left title and italic right-aligned date
+\newcommand{\datedentry}[2]{\par\noindent\textbf{#1}\hfill\textit{#2}\par}
+% gap between list lines (\datedline); tune this single number
+\newlength{\linegap}
+\setlength{\linegap}{5pt}
+% plain line with right-aligned italic date
+\newcommand{\datedline}[2]{\par\noindent#1\hfill\textit{#2}\par\vspace{\linegap}}
+
+\begin{document}
+
+% enlarge body text (section titles use fixed \Large, so they stay unchanged)
+\fontsize{12}{15.5}\selectfont
+
+%======================= header ==================================
+\begin{center}
+  {\fontsize{28}{33}\selectfont\bfseries Your Name}\\[6pt]
+  {\hypersetup{urlcolor=black}\faEnvelope\ \href{mailto:email@example.com}{email@example.com}}\quad
+  \faGlobe\ \href{https://yourwebsite.example.com}{yourwebsite.example.com}
+\end{center}
+
+%======================= education ===============================
+\section{Education}
+\begin{cvbody}
+  \datedentry{University Name}{City, Country}
+  \textit{Ph.D. in Field (Concentration)} \hfill \textit{Jan 2025 -- Present}
+
+  \medskip
+
+  \datedentry{University Name}{City, Country}
+  \textit{Visiting PhD Student}  \hfill \textit{Jan 2027 -- May 2027}
+
+  \medskip
+  \datedentry{University Name}{City, Country}
+  \textit{Bachelor of Subject} \hfill \textit{Sep 2020 -- Jun 2024}
+\end{cvbody}
+
+%======================= research fields =========================
+\section{Research Fields}
+\begin{cvbody}
+  Field 1, Field 2, Field 3, Field 4
+\end{cvbody}
+
+%======================= working papers ==========================
+\section{Working Papers}
+
+
+\begin{cvbody}
+  \textbf{[1] Paper Title One}\\
+  With Co-author Name
+
+  \entrygap
+  \textbf{[2] Paper Title Two}
+
+  \entrygap
+  \textbf{[3] Paper Title Three}
+
+  \entrygap
+  \textbf{[4] Paper Title Four}\\  With Co-author Name
+\end{cvbody}
+
+%======================= work in progress ========================
+\section{Work in Progress}
+\begin{cvbody}
+  \textbf{[5] Paper Title Five}
+
+  \entrygap
+  \textbf{[6] Paper Title Six}
+
+  \entrygap
+  \textbf{[7] Paper Title Seven}\\
+  With Co-author Name
+\end{cvbody}
+
+%======================= presentations ===========================
+\section{Conference Presentations}
+\begin{cvbody}
+  Conference Name, Year$^{\dagger}$
+
+  \smallskip
+  {\small $^{\dagger}$Presented by co-author.}
+\end{cvbody}
+
+%======================= research experience =====================
+\section{Research Experience}
+\begin{cvbody}
+  \datedline{Research Assistant for Prof. Advisor Name (University)}{2024 -- 2025}
+  \datedline{Research Assistant for Prof. Advisor Name (University)}{2023}
+  \datedline{Research Assistant for Prof. Advisor Name (University)}{2023}
+  \datedline{Research Assistant for Prof. Advisor Name (University)}{2021}
+\end{cvbody}
+
+%======================= teaching ================================
+\section{Teaching Experience}
+\begin{cvbody}
+  \textit{Teaching Assistant, University Name}
+  \medskip
+
+  \datedline{Course Name One (UG)}{Spring 2026}
+  \datedline{Course Name Two (PG)}{Fall 2025}
+  \datedline{Course Name Three (PG)}{Fall 2024}
+\end{cvbody}
+
+%======================= additional experience ===================
+\section{Additional Experience}
+\begin{cvbody}
+  \textbf{2026.} Summer School One (Location), Workshop Two (Location), Summer School Three (Location)
+
+  \medskip
+  \textbf{2025.} Program One (Location), Program Two (Location)
+
+  % \medskip
+  % \textbf{2024.} Activity One (Location)
+\end{cvbody}
+
+%======================= awards ==================================
+\section{Awards and Fellowships}
+\begin{cvbody}
+  \datedline{Fellowship Name, University}{2025 -- 2029}
+  \datedline{Award Name, Competition}{2021}
+\end{cvbody}
+
+%======================= technical skills ========================
+\section{Technical Skills}
+\begin{cvbody}
+    Languages: Language 1 (fluent), Language 2 (native) \\
+    Programming: Julia, Python, R, MATLAB, C/C++, Bash \\
+    Software \& Tools: TensorFlow, PyTorch, Git, \LaTeX, Stata, SLURM (HPC)
+\end{cvbody}
+
+%======================= references ==============================
+\section{References}
+\begin{cvbody}
+  \begin{minipage}[t]{0.47\linewidth}
+    \raggedright
+    \textbf{Referee One} (Primary Advisor)\\
+    Assistant Professor\\
+    Department, University\\
+    \faEnvelope\ \href{mailto:referee1@example.com}{referee1@example.com}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.47\linewidth}
+    \raggedright
+    \textbf{Referee Two} (Co-advisor)\\
+    Assistant Professor\\
+    Department, University\\
+    \faEnvelope\ \href{mailto:referee2@example.com}{referee2@example.com}
+  \end{minipage}
+\end{cvbody}
+
+\bigskip
+{\color{darkgray}\small Last updated: \today}
+
+\end{document}
