@@ -30,8 +30,9 @@
 }
 
 %-------------------- section style -----------------------------
+% all section titles in small caps (\scshape) globally
 \titleformat{\section}
-  {\Large\bfseries}
+  {\Large\scshape}
   {}
   {0em}
   {}
@@ -56,7 +57,7 @@
 
 \begin{document}
 
-% enlarge body text (section titles use fixed \Large, so they stay unchanged)
+% enlarge body text (section titles use fixed \Large + \scshape, so they stay unchanged)
 \fontsize{12}{15.5}\selectfont
 
 %======================= header ==================================

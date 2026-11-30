@@ -16,6 +16,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from scipy import stats
 
+from lattab import regression_table
+
 DARKGREEN = "#006400"
 
 # NBER US business cycles (peak, trough) — monthly dates within the sample
@@ -69,59 +71,28 @@ df["d_unrate"] = df["unrate"].diff()
 df["d_fedfunds"] = df["fedfunds"].diff()
 df = df.dropna(subset=["d_unrate", "d_fedfunds"])
 
-y, x = df["d_unrate"], df["d_fedfunds"]
-n = len(df)
-X = pd.concat([pd.Series(1.0, index=df.index, name="const"), x], axis=1)
-beta, *_ = np.linalg.lstsq(X.values, y.values, rcond=None)
-resid = y.values - X.values @ beta
-df_resid = n - X.shape[1]
-sigma2 = resid @ resid / df_resid
-vcov = sigma2 * np.linalg.inv(X.T.values @ X.values)
-se = np.sqrt(np.diag(vcov))
-tstat = beta / se
-pval = 2 * (1 - stats.t.cdf(np.abs(tstat), df_resid))
-r2 = 1 - resid @ resid / ((y.values - y.mean()) ** 2).sum()
+import statsmodels.formula.api as smf
 
+model = smf.ols("d_unrate ~ d_fedfunds", data=df).fit()
 
-def stars(p):
-    return "***" if p < 0.01 else "**" if p < 0.05 else "*" if p < 0.1 else ""
-
-
-def fmt(c, s, p):
-    line1 = f"{c:6.3f}{stars(p)}"
-    line2 = f"({s:.3f})"
-    return f"{line1} \\\\ \n    & {line2}"
-
-
-table = rf"""\begin{{table}}[h!]
-    \centering
-    \caption{{Unemployment and monetary policy: monthly changes}}
-    \label{{tab:example regression}}
-    \renewcommand{{\arraystretch}}{{1.1}}
-    \begin{{tabular}}{{lc}}
-    \hline
-    \hline
-     & $\Delta$ UR \\
-    \hline
-    $\Delta$ FFR & {fmt(beta[1], se[1], pval[1])} \\
-    Constant                    & {fmt(beta[0], se[0], pval[0])} \\
-    \hline
-    Observations & {n} \\
-    $R^2$        & {r2:.3f} \\
-    \hline
-    \hline
-    \end{{tabular}}
-    \begin{{flushleft}}
-    \footnotesize{{\emph{{Notes}}: Monthly data, {df.index[0]:%Y}--{df.index[-1]:%Y}, from FRED.
-    $\Delta$ UR and $\Delta$ FFR denote monthly changes in the unemployment rate and the effective
-    federal funds rate, respectively. Standard errors in parentheses. *** $p<0.01$, ** $p<0.05$, * $p<0.1$.}}
-    \end{{flushleft}}
-\end{{table}}
-"""
+table = regression_table(
+    [model],
+    model_names=[r"$\Delta$ UR"],
+    caption="Unemployment and monetary policy: monthly changes",
+    label="tab:example regression",
+    style="hline-hline",
+    rename={"d_fedfunds": r"$\Delta$ FFR", "Intercept": "Constant"},
+    notes=(
+        f"Monthly data, {df.index[0]:%Y}--{df.index[-1]:%Y}, from FRED. "
+        r"$\Delta$ UR and $\Delta$ FFR denote monthly changes in the "
+        "unemployment rate and the effective federal funds rate, "
+        "respectively. Standard errors in parentheses. "
+        "*** $p<0.01$, ** $p<0.05$, * $p<0.1$."
+    ),
+)
 
 with open("Tables/example_regression.tex", "w") as f:
     f.write(table)
 
-print(f"n = {n}, R2 = {r2:.3f}")
-print(f"coef d_fedfunds = {beta[1]:.4f} (se {se[1]:.4f}, p {pval[1]:.3f})")
-print(f"coef const      = {beta[0]:.4f} (se {se[0]:.4f}, p {pval[0]:.3f})")
+print(f"n = {int(model.nobs)}, R2 = {model.rsquared:.3f}")
+print(model.summary().tables[1])
