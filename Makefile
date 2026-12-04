@@ -7,6 +7,7 @@ all: paper slides
 
 paper:
 	cd paper && latexmk -pdf $(addsuffix .tex,$(PAPER_TARGETS))
+	cd paper && latexmk -pdf -bibtex- report-template.tex
 
 slides:
 	cd slides && latexmk -pdf $(addsuffix .tex,$(SLIDES_TARGETS))
@@ -25,6 +26,9 @@ cover-letter:
 
 appendix:
 	cd paper && latexmk -pdf online-appendix-template.tex
+
+report:
+	cd paper && latexmk -pdf -bibtex- report-template.tex
 
 beamer:
 	cd slides && latexmk -pdf slides_template.tex

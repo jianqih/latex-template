@@ -6,7 +6,7 @@ LaTeX templates for economics research and PhD student applications. Compiled PD
 
 | Path | Description |
 |------|-------------|
-| `paper/` | Working paper, CV, proposal, cover letter, and appendix templates |
+| `paper/` | Working paper, report, CV, proposal, cover letter, and appendix templates |
 | `slides/` | Beamer presentation template |
 | `Figures/` | Shared figure assets |
 | `Tables/` | Shared LaTeX table fragments |
@@ -30,6 +30,7 @@ make cv
 make proposal
 make cover-letter
 make appendix
+make report
 make beamer
 ```
 
@@ -39,6 +40,14 @@ LaTeX auxiliary files are ignored by Git and can be removed with:
 ```bash
 make clean
 ```
+
+## Report Template
+
+The single-column report template in `paper/report-template.tex` includes an
+executive summary, table of contents, report sections, a sample findings table,
+a figure placeholder, references, and an optional appendix. Replace the
+bracketed prompts with report-specific material and remove sections that do
+not apply.
 
 ## Working Paper Template
 

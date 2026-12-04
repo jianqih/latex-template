@@ -1,0 +1,151 @@
+% Single-column economics research report.
+% Compile from the repository root with: make report
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs,tabularx}
+\usepackage{graphicx}
+\usepackage[authoryear,round]{natbib}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\graphicspath{{../Figures/}{Figures/}}
+
+\definecolor{navyblue}{rgb}{0,0,0.5}
+\definecolor{darkred}{rgb}{0.5,0,0}
+\usepackage[
+  colorlinks=true,
+  linkcolor=navyblue,
+  citecolor=navyblue,
+  urlcolor=darkred
+]{hyperref}
+\hypersetup{
+  pdfauthor={Your Name},
+  pdftitle={Report Title}
+}
+
+\linespread{1.05}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\newcommand{\placeholder}[1]{\textit{[#1]}}
+
+\title{Report Title}
+\author{Your Name}
+\date{University or Organization\\Month YYYY}
+
+\begin{document}
+
+\maketitle
+
+\section*{Executive Summary}
+\addcontentsline{toc}{section}{Executive Summary}
+\placeholder{In a short paragraph, state the report's question, approach,
+headline result, and why it matters.}
+
+\begin{itemize}
+  \item \placeholder{State the main finding with its magnitude and unit.}
+  \item \placeholder{Give the most important supporting result or qualification.}
+  \item \placeholder{State the implication supported by the evidence.}
+\end{itemize}
+
+\tableofcontents
+\clearpage
+
+\section{Introduction and Research Question}
+\label{sec:introduction}
+\placeholder{Explain why the question matters, state what the report examines,
+and give the answer or expected contribution up front. Briefly preview the
+evidence and the report's structure.}
+
+\section{Setting and Data}
+\label{sec:data}
+\placeholder{Describe the relevant institution, market, policy, or economic
+setting. For empirical reports, name the data sources, unit of observation,
+time period, sample construction, and key variable definitions.}
+
+\section{Analytical Approach}
+\label{sec:approach}
+\placeholder{Explain the empirical strategy, theoretical framework, or
+analytical method. State the assumptions needed to interpret the results and
+the main threats to those assumptions.}
+
+\section{Findings}
+\label{sec:findings}
+\placeholder{Lead with the main result. Report magnitudes in meaningful units,
+explain what the evidence supports, and distinguish descriptive patterns from
+causal estimates.}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Summary of Main Findings}
+  \label{tab:findings}
+  \begin{tabularx}{\linewidth}{@{}lXX@{}}
+    \toprule
+    Finding & Evidence or estimate & Interpretation \\
+    \midrule
+    \placeholder{Finding} &
+    \placeholder{Estimate, unit, or source} &
+    \placeholder{Meaning and relevant comparison} \\
+    \bottomrule
+  \end{tabularx}
+
+  \smallskip
+  \begin{minipage}{\linewidth}
+    \small\textit{Notes:} \placeholder{Define measures, sample, and
+    qualifications needed to interpret the evidence.}
+  \end{minipage}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  % Replace this box with \includegraphics[width=0.85\linewidth]{figure-file.pdf}.
+  \fbox{\parbox[c][2in][c]{0.75\linewidth}{\centering
+    Figure or chart placeholder}}
+  \caption{Use a self-contained caption that defines the objects shown.}
+  \label{fig:example}
+\end{figure}
+
+\section{Discussion and Limitations}
+\label{sec:discussion}
+\placeholder{Interpret the findings, discuss plausible alternative
+explanations, and describe limitations that change how readers should
+understand the results.}
+
+\section{Implications}
+\label{sec:implications}
+\placeholder{State the policy, practical, or research implications supported
+by the evidence. Identify relevant trade-offs. Delete this section when it
+does not apply.}
+
+\section{Conclusion}
+\label{sec:conclusion}
+\placeholder{Summarize the answer and its main implication. Do not introduce
+new evidence or claims.}
+
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+  \bibitem[Author(YYYY)]{reference-key}
+  Author Name. YYYY. ``Title of Cited Work.'' \textit{Journal or Publisher}.
+\end{thebibliography}
+% Use \citet{reference-key} or \citep{reference-key} for author-year citations.
+% For a BibTeX database instead, replace thebibliography with:
+% \bibliographystyle{apalike}
+% \bibliography{your-references}
+
+\appendix
+\section{Additional Material}
+\label{app:additional}
+\placeholder{Add supporting details, definitions, or supplementary analysis
+that readers need but that would interrupt the main report. Remove the appendix
+if it is not needed.}
+
+\end{document}

@@ -13,6 +13,7 @@
 *.loa
 *.fls
 *.fdb_latexmk
+*.thm
 *.synctex
 *.synctex.gz
 *.synctex(busy)
