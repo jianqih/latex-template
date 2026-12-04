@@ -2,17 +2,43 @@
 
 LaTeX templates for economics research and PhD student applications. Compiled PDF previews accompany the templates.
 
-## Contents
+## Project structure
 
-| File | Description |
+| Path | Description |
 |------|-------------|
-| `working-paper-template.tex` | Working paper / article template with full preamble, custom commands, and a model paper skeleton |
-| `cv-template.tex` | Academic CV template (one-column, Palatino, FontAwesome icons) |
-| `slides_template.tex` | Beamer (16:9) presentation template |
-| `research-proposal-template.tex` | Research plan with short writing prompts |
-| `cover-letter-template.tex` | PhD student application letter |
-| `online-appendix-template.tex` | Standalone appendix with separate numbering |
-| `refs.bib` | Bibliography database; check each template's bibliography path |
+| `paper/` | Working paper, CV, proposal, cover letter, and appendix templates |
+| `slides/` | Beamer presentation template |
+| `Figures/` | Shared figure assets |
+| `Tables/` | Shared LaTeX table fragments |
+| `data/` | Example CSV data |
+| `code/` | Scripts that generate example figures and tables |
+| `Makefile` | Convenient repository-level build commands |
+
+## Build
+
+Compile all templates from the repository root:
+
+```bash
+make
+```
+
+Build one template at a time:
+
+```bash
+make working-paper
+make cv
+make proposal
+make cover-letter
+make appendix
+make beamer
+```
+
+Compiled PDFs remain alongside their source files (`paper/` or `slides/`).
+LaTeX auxiliary files are ignored by Git and can be removed with:
+
+```bash
+make clean
+```
 
 ## Working Paper Template
 
@@ -127,8 +153,8 @@ To reference the appendix from the main paper, likewise load `xr-hyper` before `
 
 ## Cleanup
 
-After compiling, auxiliary files can be removed with:
+After compiling, auxiliary files can be removed from the repository root with:
 
 ```bash
-latexmk -c
+make clean
 ```

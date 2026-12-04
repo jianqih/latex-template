@@ -21,11 +21,11 @@
 \renewcommand{\thesubfigure}{(\alph{subfigure})}
 \captionsetup[sub]{labelformat=simple}
 
-% Define the path for the figures
-\graphicspath{{../../Figures/}{Figures/}}
+% Repository-relative asset paths
+\graphicspath{{../Figures/}{Figures/}}
 
 % Define a command and the path for the tables
-\newcommand*\includetables[1]{\input{Tables/#1.tex}}
+\newcommand*\includetables[1]{\input{../Tables/#1.tex}}
 
 % Do not add sections of the main text to the appendix's table of content
 \addtocontents{toc}{\protect\setcounter{tocdepth}{-1}}

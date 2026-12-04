@@ -51,3 +51,9 @@ Desktop.ini
 
 # Local agent state
 .omx/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+
+# Generated build files
+build/

@@ -13,10 +13,11 @@
 \linespread{1.03}
 \usepackage{fontawesome}      % FontAwesome 4 icons
 \usepackage{titlesec}
+\usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 
-\pagestyle{empty}
+\pagestyle{plain}
 \setlength{\parindent}{0pt}
 
 \definecolor{navyblue}{rgb}{0,0,0.5}
@@ -71,31 +72,35 @@
 \section{Education}
 \begin{cvbody}
   \datedentry{University Name}{City, Country}
-  \textit{Ph.D. in Field} \hfill \textit{YYYY -- Present}
+  \textit{Ph.D. in Economics} \hfill \textit{YYYY -- Present}
 
   \medskip
   \datedentry{University Name}{City, Country}
-  \textit{Bachelor of Subject} \hfill \textit{YYYY -- YYYY}
+  \textit{Bachelor of Arts in Economics} \hfill \textit{YYYY -- YYYY}
 \end{cvbody}
 
 %======================= research fields =========================
 \section{Research Fields}
 \begin{cvbody}
-  Field 1, Field 2, Field 3, Field 4
+  Field 1, Field 2
 \end{cvbody}
 
 %======================= working papers ==========================
 \section{Working Papers}
 \begin{cvbody}
-  \textbf{Paper Title One}\\
-  With Co-author Name
+  \begin{enumerate}[label={[\arabic*]}, leftmargin=*, itemsep=7pt, parsep=0pt, topsep=0pt]
+    \item \textbf{Paper Title One}\\
+      With Co-author Name
+  \end{enumerate}
 \end{cvbody}
 
 %======================= work in progress ========================
 \section{Work in Progress}
 \begin{cvbody}
-  \textbf{Paper Title Two}\\
-  With Co-author Name
+  \begin{enumerate}[label={[\arabic*]}, leftmargin=*, itemsep=7pt, parsep=0pt, topsep=0pt]
+    \item \textbf{Paper Title Two}\\
+      With Co-author Name
+  \end{enumerate}
 \end{cvbody}
 
 %======================= presentations ===========================
